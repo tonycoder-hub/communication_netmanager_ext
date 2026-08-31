@@ -1925,6 +1925,10 @@ HWTEST_F(NetFirewallServiceTest, DestroyPacketController001, TestSize.Level1)
     packetControllerId = ":23";
     ret = instance_->DestroyPacketController(packetControllerId);
     EXPECT_NE(ret, NETMANAGER_EXT_ERR_INVALID_PARAMETER);
+
+    packetControllerId = ":abc";
+    ret = instance_->DestroyPacketController(packetControllerId);
+    EXPECT_EQ(ret, NETMANAGER_EXT_ERR_INVALID_PARAMETER);
 }
 
 /**
